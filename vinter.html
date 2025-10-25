@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinter</title>
+    <link rel="stylesheet" href="css/vinter.css">
+</head>
+<body>
+
+
+    
+
+    <!-- container med alt inhold -->
+    <div class="MainContainer">
+
+        <!-- Link til hovedsiden -->
+        <a href="index.html" id="hovedsideKnapp">Til hovedsiden</a>
+    
+        <img src="bilder/vinterbakgrunn.jpg" class="MainContainer">
+        
+        <!-- bilder og animasjon -->
+        <div id = "vinterfigur"> 
+            <img src="bilder/winter.png" id="vinterfigur">
+        </div>
+
+        <div id = "smoke"> 
+            <img src="bilder/smoke.gif" id="smoke">
+        </div>
+        
+    
+     <!-- aktivere og deaktivere -->
+
+        <input type="checkbox" id="snoknapp">
+        <label for="snoknapp">Snø</label>
+        <div class="snow1"></div>
+        <div class="snow2"></div>
+
+        
+
+        <input type="checkbox" id="stjerneknapp">
+        <label for="stjerneknapp">Stjerne</label>
+
+        <div id="stjerne">
+            <img src="bilder/stjerne.png" alt="stjerne">
+        </div>
+
+
+        <!-- musikk i loop -->
+        <audio autoplay loop>
+            <source src="lyd/julesang.mp3" type="audio/mpeg">
+            Nettleseren din støtter ikke lydavspilling.
+        </audio>
+    </div>
+    
+</body>
+</html>

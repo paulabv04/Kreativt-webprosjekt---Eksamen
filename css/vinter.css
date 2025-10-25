@@ -1,0 +1,144 @@
+body{
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 0;
+    }
+
+.MainContainer{
+    overflow: hidden;
+    position: relative;
+    width: 1024px;
+    height: 768px;
+    z-index: 1;
+}
+
+#vinterfigur{
+    width: 250px;
+    left: 64%;
+    top: 66%;
+    position: absolute;
+    transform: translate(-50%,-50%);
+    z-index: 2; /* bestemmer om den ligger over/under andre elementer */
+
+}
+
+/* bestemmer plasseringen av rÃ¸yk effekt */
+#smoke{
+    width: 150px;
+    left: 64.8%;
+    top: 22%;
+    position: absolute;
+    transform: translate(-50%,-50%);
+    z-index: 2;
+}
+/* bestemmer plasseringen av stjerne effekt */
+
+#stjerne {
+    position: absolute;
+    bottom:99%;
+    left: 32%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease;
+    z-index: 3;
+    width: 10%; 
+    height: 10%; 
+    object-fit: contain; 
+}
+
+/* Knappestil */
+#hovedsideKnapp  {
+    position: absolute;
+    background-color:#37474F;
+    color: #ffffff;
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 20px;
+    border-radius: 100px;
+    top: 20%;
+    left: 10%;
+    text-align: center;
+    position: absolute;
+    z-index: 2;
+}
+
+.snow1, .snow2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: url(../bilder/snow.png) repeat;
+    opacity: 3;
+}
+
+.snow1 {
+    animation: animateOne 10s infinite linear;
+    z-index: 3;
+}
+
+.snow2 {
+    animation: animateSecond 15s infinite linear;
+    z-index: 3;
+}
+
+#snoknapp:checked ~ .snow1,
+#snoknapp:checked ~ .snow2 {
+    animation: none;
+    opacity: 0;
+}
+
+#stjerneknapp + label {
+    color: #010000;
+    display: inline-block; /* gir knapem flexibilitet */
+    padding: 10px 20px;
+    font-size: 20px;
+    border-radius: 100px;
+    top: 40%;
+    left: 10%;
+    text-align: center;
+    position: absolute;
+    z-index: 2;
+    background-color: #BBDEFB;
+}
+
+input[type="checkbox"] {
+    display: none;
+}
+
+#snoknapp + label { 
+    font-size: 20px;
+    background-color:#F8F9FA;
+    color: #010000;
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 20px;
+    border-radius: 100px;
+    top: 30%;
+    left: 10%;
+    text-align: center;
+    position: absolute;
+    z-index: 2;
+}
+
+
+input[type="checkbox"]:checked#stjerneknapp ~ #stjerne {
+    opacity: 1;
+    visibility: visible;
+    width: 150px; 
+    height: 150px; 
+}
+
+@keyframes animateOne {
+    0% { background-position: 0px 0px; }
+    100% { background-position: 100px 650px; } 
+}
+
+@keyframes animateSecond {
+    0% { background-position: 0px -100px; }
+    100% { background-position: 0px 650px; }
+}

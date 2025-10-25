@@ -1,0 +1,169 @@
+/* Setter grunnleggende stil for hele nettsiden */
+body {
+    font-family: Arial, sans-serif; /* Bruker Arial som skrifttype */
+    color: white; /* Hvit tekstfarge */
+    text-align: center; /* Sentrerer all tekst */
+    margin: 0;
+    padding: 20px;
+    background: url(../bilder/HostBakgrunn.png) center/cover no-repeat fixed; /* Bakgrunnsbilde som dekker hele siden */
+    overflow: hidden;
+}
+
+/* Begrenser bredden på innholdet og sentrerer det */
+.container {
+    max-width: 800px;
+    margin: auto;
+}
+
+/* Stil for knappene */
+.button {
+    display: inline-block; /* Viser knappene ved siden av hverandre */
+    padding: 10px 20px;
+    margin: 10px;
+    background-color: #FF9800; /* Oransje bakgrunnsfarge */
+    color: white; /* Hvit tekst */
+    text-decoration: none; /* Ingen understrekning */
+    border-radius: 5px; /* Runde hjørner */
+    transition: all 0.3s; /* Glatt overgang på 0.3 sekunder */
+    cursor: pointer; /* Viser pekeren som hånd */
+}
+
+/* Effekt når knappen hovres over */
+.button:hover {
+    background-color: #F57C00; /* Mørkere oransje */
+    transform: scale(1.05); /* Forstørrer knappen litt */
+}
+
+/* Karakterbilde nederst på skjermen */
+.character {
+    position: fixed; /* Fiksert plassering */
+    bottom: 0; /* Plassert nederst */
+    left: 50%; /* Midtstilt horisontalt */
+    transform: translateX(-50%); /* Sentraliserer nøyaktig */
+    width: 50%; /* Bredde på 50% av skjermen */
+    height: 60%; /* Høyde på 60% */
+    background: url(../bilder/autumn.png) bottom center/contain no-repeat; /* Karakterbilde */
+    z-index: 1; /* Ligger bak annet innhold */
+}
+
+/* Container for info-knappen */
+.info-button {
+    position: relative; /* For å plassere info-textbox relativt til knappen */
+}
+
+/* Stil for info-tekstboksen som vises ved hover */
+.info-textbox {
+    display: none; /* Skjult som standard */
+    width: 200px;
+    background-color: rgba(0, 0, 0, 0.8); /* Gjennomsiktig svart bakgrunn */
+    color: #fff; /* Hvit tekst */
+    text-align: center;
+    border-radius: 6px; /* Runde hjørner */
+    padding: 10px;
+    position: absolute; /* Plassert i forhold til info-knappen */
+    top: 100%; /* Rett under knappen */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2; /* Ligger over annet innhold */
+}
+
+/* Viser info-tekstboksen når musen er over knappen */
+.info-button:hover .info-textbox {
+    display: block;
+}
+
+/* Stil for Persephone-bildet som vises ved hover */
+.persephone-image {
+    display: none; /* Skjult som standard */
+    width: 100px;
+    height: 100px;
+    background: url(../bilder/persephone2.png) center/contain no-repeat; /* Persephone-bilde */
+    position: absolute;
+    top: 50%; /* Midt på tekstboksen */
+    left: -120px; /* Til venstre for tekstboksen */
+    transform: translateY(-50%); /* Sentraliserer vertikalt */
+    z-index: 2;
+}
+
+/* Viser Persephone-bildet når musen er over knappen */
+.info-button:hover .persephone-image {
+    display: block;
+}
+
+/* Skjuler de usynlige sjekkboksene brukt for GIF-toggling */
+#gif-toggle, #new-toggle {
+    display: none;
+}
+
+/* Container for GIF-er som vises ved toggling */
+.gif-container, .new-container {
+    position: fixed; /* Dekker hele skjermen */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* Skjult som standard */
+    justify-content: center; /* Sentrerer innhold horisontalt */
+    align-items: center; /* Sentrerer innhold vertikalt */
+    z-index: 10; /* Ligger øverst */
+}
+
+/* Stil for blad-animasjonen */
+.gif-content {
+    width: 80%;
+    height: 80%;
+    background-image: url(../bilder/leafanimation.gif);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Stil for sky-animasjonen */
+.new-content {
+    position: absolute;
+    width: 30%;
+    height: 30%;
+    background-image: url(../bilder/Clouds.gif);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    top: 15%;
+    left: 36%;
+    transition: all 0.3s ease;
+}
+
+/* Lukke-knapper for GIF-ene */
+.close-gif, .close-new {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 11;
+}
+
+/* Viser GIF-containerne når sjekkboksene er sjekket */
+#gif-toggle:checked ~ .gif-container,
+#new-toggle:checked ~ .new-container {
+    display: flex;
+}
+
+/* Stil for spøkelses-animasjonen */
+.ghost {
+    position: fixed; /* Fiksert på skjermen */
+    left: 5%; /* Plassert til venstre */
+    bottom: -150px; /* Starter under skjermen */
+    width: 25%;
+    height: 25%;
+    background: url(../bilder/ghost.gif) center/contain no-repeat;
+    animation: moveUp 10s linear infinite; /* Animasjon som beveger seg oppover */
+    z-index: 5; /* Ligger foran annet innhold */
+}
+
+/* Keyframes for spøkelsesbevegelsen */
+@keyframes moveUp {
+    0% {
+        bottom: -150px; /* Startposisjon under skjermen */
+    }
+    100% {
+        bottom: 100vh; /* Slutter øverst i visningen */
+    }
+}
